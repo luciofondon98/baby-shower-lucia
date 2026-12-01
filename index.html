@@ -90,7 +90,7 @@
       <button data-f="disp">Disponibles</button>
       <button data-f="mios">Los míos</button>
     </div>
-    <div class="loading" id="loading">Cargando reservas…</div>
+    <div class="loading" id="loading">Cargando regalos…</div>
   </header>
   <div id="list"></div>
   <div class="empty" id="empty">No hay regalos en esta vista.</div>
@@ -110,335 +110,7 @@
 <script>
 // ▼ Cambia a true para mostrar las fotos de los productos a todos los invitados.
 const FOTOS = true;
-const SECTIONS = [
- {
-  "title": "Para dormir",
-  "items": [
-   {
-    "id": "r01",
-    "name": "Saco de dormir rosado de niña TOG 2.5",
-    "store": "Opaline",
-    "url": "https://www.opaline.cl/saco-de-dormir-rosado-de-nina-opaline/p",
-    "price": 12495,
-    "img": "https://opalinecl.vtexassets.com/arquivos/ids/351003-240-auto",
-    "note": ""
-   },
-   {
-    "id": "r02",
-    "name": "Saco de dormir forma gota Animalitos TOG 1",
-    "store": "Mamás Mateas",
-    "url": "https://mamasmateas.com/products/saco-de-dormir-forma-gota-animalitos-tog-1-mamas-mateas",
-    "price": 36540,
-    "img": "https://cdn.shopify.com/s/files/1/0506/3730/8087/files/EB3A9875.jpg?v=1770905600&width=240",
-    "note": ""
-   },
-   {
-    "id": "r03",
-    "name": "Pack dormir: swaddle + 2 sacos TOG 1.0",
-    "store": "Opaline",
-    "url": "https://www.opaline.cl/pack-set-para-dormir-de-nina/p",
-    "price": 19995,
-    "img": "https://opalinecl.vtexassets.com/arquivos/ids/330989-240-auto",
-    "note": ""
-   },
-   {
-    "id": "r04",
-    "name": "Cubre plumón cuna lino Rosa Pétalo",
-    "store": "Simple Gracia",
-    "url": "https://www.simplegracia.cl/products/cubre-plumon-cuna-lino-rosa-petalo",
-    "price": 24940,
-    "img": "https://cdn.shopify.com/s/files/1/0679/5303/3260/files/cubreplumoncunalinorosapetalo.png?v=1746730759&width=240",
-    "note": ""
-   },
-   {
-    "id": "r05",
-    "name": "Máquina de ruido blanco, 30 sonidos y luces",
-    "store": "Falabella",
-    "url": "https://www.falabella.com/falabella-cl/product/142922907/Maquina-de-ruido-blanco-con-30-sonidos-calmantes-con-luces/142922908",
-    "price": 45990,
-    "img": "https://media.falabella.com/falabellaCL/142922908_01/public",
-    "note": ""
-   },
-   {
-    "id": "r07",
-    "name": "Manta de gasa beige",
-    "store": "Abeja Reina",
-    "url": "https://abejareina.cl/collections/mantas-gasa/products/manta-gasa-beige",
-    "price": 16900,
-    "img": "https://cdn.shopify.com/s/files/1/0901/8776/products/mantageneral2-6.jpg?v=1701726089&width=240",
-    "note": ""
-   },
-   {
-    "id": "r28",
-    "name": "Manta de algodón y polar beige",
-    "store": "Magnolia Petit",
-    "url": "https://www.magnoliapetit.cl/manta-algodon-beige",
-    "price": 26990,
-    "img": "https://cdnx.jumpseller.com/magnolia-petit/image/83404397/resize/300/300?1793669200",
-    "note": ""
-   },
-   {
-    "id": "r29",
-    "name": "Manta LEN muselina blanco beige, 80×100 cm",
-    "store": "IKEA",
-    "url": "https://www.ikea.com/cl/es/p/len-manta-blanco-beige-motivo-lunar-muselina-90625098/",
-    "price": 9990,
-    "img": "https://www.ikea.com/cl/es/images/products/len-manta-blanco-beige-motivo-lunar-muselina__1503086_pe1007773_s5.jpg",
-    "note": ""
-   }
-  ]
- },
- {
-  "title": "Ropita",
-  "items": [
-   {
-    "id": "r08",
-    "name": "Conjunto de 2 piezas en pointelle",
-    "store": "H&M",
-    "url": "https://cl.hm.com/1302371002/p?idsku=72783",
-    "price": 19990,
-    "img": "https://hmchile.vtexassets.com/arquivos/ids/8827551-240-auto",
-    "note": "Tallas 1–2M y 2–4M"
-   },
-   {
-    "id": "r09",
-    "name": "Pack tuto liso y corazones niña",
-    "store": "Opaline · Paris",
-    "url": "https://www.paris.cl/564513999.html",
-    "price": 9990,
-    "img": "https://cl-dam-resizer.ecomm.cencosud.com/unsafe/adaptive-fit-in/240x320/cl/paris/564513999/variant/6a8f1843036f267ba1a8b2d4/images/05f598d6-5f20-40e5-a445-f5e66420ba76/564513999-0000-001.jpg",
-    "note": ""
-   },
-   {
-    "id": "r10",
-    "name": "Bombacho manga larga blanco niña",
-    "store": "Opaline",
-    "url": "https://www.opaline.cl/bombacho-manga-larga-blanco-bebe-nina/p",
-    "price": 11994,
-    "img": "https://opalinecl.vtexassets.com/arquivos/ids/386376-240-auto",
-    "note": ""
-   },
-   {
-    "id": "r23",
-    "name": "Oso bebé niña blanco",
-    "store": "Opaline",
-    "url": "https://www.opaline.cl/oso-bebe-nina-blanco/p",
-    "price": 9995,
-    "img": "https://opalinecl.vtexassets.com/arquivos/ids/346106-240-auto",
-    "note": ""
-   },
-   {
-    "id": "r26",
-    "name": "Osito con cuello blanco bebé niña",
-    "store": "Opaline",
-    "url": "https://www.opaline.cl/osito-con-cuello-blanco-de-bebe-nina/p",
-    "price": 9995,
-    "img": "https://opalinecl.vtexassets.com/arquivos/ids/339551-240-auto",
-    "note": ""
-   },
-   {
-    "id": "r11",
-    "name": "Saquito algodón flores 3–6 meses",
-    "store": "Babyrosen · Falabella",
-    "url": "https://www.falabella.com/falabella-cl/product/147672920/saquito-algodon-flores-3-6-meses/147672921",
-    "price": 19990,
-    "img": "https://media.falabella.com/falabellaCL/147672921_01/public",
-    "note": ""
-   },
-   {
-    "id": "r12",
-    "name": "Saquito punto flor blanco invierno 0/6 meses",
-    "store": "Simple Gracia",
-    "url": "https://www.simplegracia.cl/products/saquito-punto-flor-blanco-invierno-0-6",
-    "price": 23090,
-    "img": "https://cdn.shopify.com/s/files/1/0679/5303/3260/files/IMG_4313.jpg?v=1786640477&width=240",
-    "note": ""
-   }
-  ]
- },
- {
-  "title": "Lactancia y cuidado",
-  "items": [
-   {
-    "id": "r14",
-    "name": "Cojín de lactancia beige",
-    "store": "Opaline",
-    "url": "https://www.opaline.cl/cojin-de-lactancia-beige-bebe-unisex/p",
-    "price": 24493,
-    "img": "https://opalinecl.vtexassets.com/arquivos/ids/384169-240-auto",
-    "note": ""
-   },
-   {
-    "id": "r13",
-    "name": "Copitas de plata Cala para lactancia",
-    "store": "Mamás Mateas",
-    "url": "https://mamasmateas.com/products/copitas-de-plata-cala",
-    "price": 42490,
-    "img": "https://cdn.shopify.com/s/files/1/0506/3730/8087/files/cala.jpg?v=1699577689&width=240",
-    "note": ""
-   },
-   {
-    "id": "r24",
-    "name": "Mamaderas Philips Avent Natural Response 125 ml",
-    "store": "Mercado Libre",
-    "url": "https://www.mercadolibre.cl/p/MLC25902254?pdp_filters=item_id:MLC1418068823",
-    "price": 13990,
-    "img": "https://http2.mlstatic.com/D_NQ_NP_831647-MLA99460452396_112025-O.webp",
-    "note": ""
-   },
-   {
-    "id": "r25",
-    "name": "Calentador de leche portátil Momcozy",
-    "store": "Mercado Libre",
-    "url": "https://www.mercadolibre.cl/p/MLC63729998?pdp_filters=item_id:MLC4212353222",
-    "price": 71990,
-    "img": "https://http2.mlstatic.com/D_NQ_NP_665701-MLA103272304223_122025-O.webp",
-    "note": ""
-   },
-   {
-    "id": "r32",
-    "name": "Pack biberones de vidrio Pigeon 120 ml + 240 ml",
-    "store": "Mercado Libre",
-    "url": "https://www.mercadolibre.cl/up/MLCU3844188556?pdp_filters=item_id:MLC3745459020",
-    "price": 23990,
-    "img": "https://http2.mlstatic.com/D_NQ_NP_654203-MLC107812050302_032026-O-pack-biberon-vidrio-pigeon-flexible-0m-120ml-y-6m-240ml.webp",
-    "note": ""
-   },
-   {
-    "id": "r15",
-    "name": "Aspirador nasal eléctrico",
-    "store": "Balia · Falabella",
-    "url": "https://www.falabella.com/falabella-cl/product/152195765/aspirador-nasal-para-bebes-balia/152195766",
-    "price": 28040,
-    "img": "https://media.falabella.com/falabellaCL/152195766_01/public",
-    "note": ""
-   }
-  ]
- },
- {
-  "title": "Muda, baño y paseo",
-  "items": [
-   {
-    "id": "r27",
-    "name": "Bañera Flexi 3 en 1 plegable + soporte",
-    "store": "Bebesit · Mercado Libre",
-    "url": "https://www.mercadolibre.cl/p/MLC47525145?pdp_filters=item_id:MLC1592040997",
-    "price": 69990,
-    "img": "https://http2.mlstatic.com/D_NQ_NP_698415-MLA99981332681_112025-O.webp",
-    "note": ""
-   },
-   {
-    "id": "r18",
-    "name": "Mudador portátil Vainilla",
-    "store": "Baby Mattress · Mamás Mateas",
-    "url": "https://mamasmateas.com/products/mudador-portatil-vainilla",
-    "price": 22490,
-    "img": "https://cdn.shopify.com/s/files/1/0506/3730/8087/files/Disenosintitulo_44_9c7517d9-2f9c-4c24-a1b5-f1f5b871aa69.jpg?v=1724689618&width=240",
-    "note": ""
-   },
-   {
-    "id": "r33",
-    "name": "Toalla de baño infantil rayas beige",
-    "store": "Antü Baby · Mamás Mateas",
-    "url": "https://mamasmateas.com/products/toalla-de-bano-infantil-rayas-beige-antu-baby",
-    "price": 29740,
-    "img": "https://cdn.shopify.com/s/files/1/0506/3730/8087/files/Disenosintitulo_68_52fa8ab1-2417-4c6d-bdbd-c5c77ccf0dfd.jpg?v=1781188101&width=240",
-    "note": ""
-   },
-   {
-    "id": "r34",
-    "name": "Toallitas húmedas WaterWipes, 720 unidades",
-    "store": "Mercado Libre",
-    "url": "https://www.mercadolibre.cl/p/MLC21709080?pdp_filters=item_id:MLC3952194506",
-    "price": 27590,
-    "img": "https://http2.mlstatic.com/D_NQ_NP_604640-MLA115000545932_082026-O.webp",
-    "note": ""
-   },
-   {
-    "id": "r17",
-    "name": "Organizador de pañales (caddy para mudador)",
-    "store": "Estilo de Bebé",
-    "url": "https://estilodebebe.cl/organizador-panales-bebe-caddy-mudador/?attribute_pa_colores=beige",
-    "price": 25990,
-    "img": "https://estilodebebe.cl/wp-content/uploads/2026/07/organizador-panales-bebe-caddy-mudador-beige-suave-lateral-2026.jpg",
-    "note": ""
-   },
-   {
-    "id": "r16",
-    "name": "Bolso maternal blanco New Born",
-    "store": "Colloky",
-    "url": "https://www.colloky.cl/bolso-blanco-maternal-de-new-born-talla-unica/p",
-    "price": 23994,
-    "img": "https://colgramcl.vtexassets.com/arquivos/ids/681003-240-auto",
-    "note": ""
-   }
-  ]
- },
- {
-  "title": "Monitores",
-  "items": [
-   {
-    "id": "r30",
-    "name": "Video monitor See Pro",
-    "store": "Maxi-Cosi · Infanti",
-    "url": "https://infanti.cl/products/video-monitor-see-pro-maxi-cosi",
-    "price": 199990,
-    "img": "https://cdn.shopify.com/s/files/1/0840/5014/9652/files/015211CS09P_2.png?v=1732539839&width=240",
-    "note": ""
-   },
-   {
-    "id": "r31",
-    "name": "Monitor cámara 360 SmartGuard HF3.0 wifi",
-    "store": "Bebesit · Falabella",
-    "url": "https://www.falabella.com/falabella-cl/product/139067043/Monitor-Camara-360-SmartGuard-HF3.0-Wifi1080p-Ruido+Soporte/139067044",
-    "price": 114990,
-    "img": "https://media.falabella.com/falabellaCL/139067044_01/public",
-    "note": ""
-   }
-  ]
- },
- {
-  "title": "Juego y estimulación",
-  "items": [
-   {
-    "id": "r20",
-    "name": "Gimnasio infantil de madera Aura Natura/Blanco",
-    "store": "FORM",
-    "url": "https://form.cl/products/gimnasio-infantil-de-madera-aura-natura-blanco",
-    "price": 29900,
-    "img": "https://cdn.shopify.com/s/files/1/0791/5949/2916/files/v-ack1130838135-1-406ddaf5-f140-4490-84b8-0c1c0d9d6731_4cb79454-9eab-40a2-bd67-7fb9562b5c98.jpg?v=1736395799&width=240",
-    "note": ""
-   },
-   {
-    "id": "r21",
-    "name": "Mat de juego Vuelos lino rosa viejo, impermeable",
-    "store": "Abeja Reina",
-    "url": "https://abejareina.cl/collections/playmats/products/playmat-lino-rosa-viejo",
-    "price": 29900,
-    "img": "https://abejareina.cl/cdn/shop/files/RegalaExpress-20_1200x1200.jpg?v=1702088496&width=240",
-    "note": "Queda 1 en la tienda"
-   },
-   {
-    "id": "r22",
-    "name": "Espejo para bebés XL",
-    "store": "Maxi-Cosi · Infanti",
-    "url": "https://infanti.cl/products/espejo-para-bebes-xl",
-    "price": 24990,
-    "img": "https://cdn.shopify.com/s/files/1/0840/5014/9652/files/015208QM01E-4.jpg?v=1724874170&width=240",
-    "note": ""
-   },
-   {
-    "id": "r35",
-    "name": "Tapete de espuma plegable arcoíris",
-    "store": "Infantino · Lider",
-    "url": "https://www.lider.cl/ip/Tapete-de-espuma-suave-plegable-Infantino-para-beb-s-con-forma-de-arco-ris/00077355413074",
-    "price": 64990,
-    "img": "https://i5.walmartimages.cl/asr/6c6ba8f7-05c3-41c7-9a29-28d58c2e9c0f.8f97c1d1fa19165039adee128b6f3254.jpeg?odnHeight=240&odnWidth=240&odnBg=FFFFFF",
-    "note": ""
-   }
-  ]
- }
-];
+let SECTIONS = [];
 
 const LS = (function () { try { localStorage.setItem('_t', '1'); localStorage.removeItem('_t'); return localStorage; } catch (e) { return null; } })();
 const MEM = {};
@@ -449,6 +121,8 @@ let token = lsGet('bs_token');
 if (!token) { token = Math.random().toString(36).slice(2) + Date.now().toString(36); lsSet('bs_token', token); }
 let mine = JSON.parse(lsGet('bs_mine') || '[]');
 function saveMine() { lsSet('bs_mine', JSON.stringify(mine)); }
+// Última lista cargada: se muestra al instante mientras llega la nueva.
+try { SECTIONS = JSON.parse(lsGet('bs_regalos') || '[]') || []; } catch (e) { SECTIONS = []; }
 
 let reservados = {};
 let filtro = 'todos';
@@ -456,11 +130,10 @@ let pending = null;
 
 // Backend: Apps Script en producción; simulación local para previsualizar.
 const API_URL = 'https://script.google.com/macros/s/AKfycbzVfF2nAEF6Hp5Hhcf8QL1_JvSwbT2MCB9MZc-IxhPLpPgkl5g0hk0KsjM0xvE2TwsrYw/exec';
-const hasGAS = !API_URL && typeof google !== 'undefined' && google.script && google.script.run;
 const MOCK = {};
 function call(fn, args) {
   if (API_URL) {
-    if (fn === 'getReservados') return fetch(API_URL + '?api=1&t=' + Date.now()).then(function (r) { return r.json(); });
+    if (fn === 'getTodo') return fetch(API_URL + '?api=2&t=' + Date.now()).then(function (r) { return r.json(); });
     const body = fn === 'reservar'
       ? { action: 'reservar', id: args[0], regalo: args[1], nombre: args[2], token: args[3] }
       : { action: 'liberar', id: args[0], token: args[1] };
@@ -468,17 +141,13 @@ function call(fn, args) {
       .then(function (r) { return r.json(); })
       .then(function (d) { if (d && d.error) throw new Error(d.error); return d; });
   }
-  return new Promise(function (res, rej) {
-    if (hasGAS) {
-      const r = google.script.run.withSuccessHandler(res).withFailureHandler(rej);
-      r[fn].apply(r, args);
-    } else {
-      setTimeout(function () {
-        if (fn === 'getReservados') res(Object.assign({}, MOCK));
-        if (fn === 'reservar') { if (MOCK[args[0]]) res({ ok: false, reservados: MOCK }); else { MOCK[args[0]] = true; res({ ok: true, reservados: Object.assign({}, MOCK) }); } }
-        if (fn === 'liberar') { delete MOCK[args[0]]; res(Object.assign({}, MOCK)); }
-      }, 250);
-    }
+  // Simulación local (sin API_URL), solo para pruebas.
+  return new Promise(function (res) {
+    setTimeout(function () {
+      if (fn === 'getTodo') res({ regalos: window.__MOCK_REGALOS || [], reservados: Object.assign({}, MOCK) });
+      if (fn === 'reservar') { if (MOCK[args[0]]) res({ ok: false, reservados: MOCK }); else { MOCK[args[0]] = true; res({ ok: true, reservados: Object.assign({}, MOCK) }); } }
+      if (fn === 'liberar') { delete MOCK[args[0]]; res(Object.assign({}, MOCK)); }
+    }, 250);
   });
 }
 
@@ -520,13 +189,24 @@ function findItem(id) { for (const s of SECTIONS) for (const it of s.items) if (
 
 function toast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); setTimeout(function () { t.classList.remove('show'); }, 2600); }
 
+function aplicar(d) {
+  if (!d || !Array.isArray(d.regalos)) throw new Error('respuesta inválida');
+  SECTIONS = d.regalos;
+  reservados = d.reservados || {};
+  try { lsSet('bs_regalos', JSON.stringify(SECTIONS)); } catch (e) {}
+  mine = mine.filter(function (id) { return reservados[id]; }); saveMine();
+  render();
+}
+
 function load() {
-  call('getReservados', []).then(function (r) {
-    reservados = r || {};
-    mine = mine.filter(function (id) { return reservados[id]; }); saveMine();
+  call('getTodo', []).then(function (d) {
+    aplicar(d);
     document.getElementById('loading').style.display = 'none';
-    render();
-  }).catch(function () { document.getElementById('loading').textContent = 'No se pudieron cargar las reservas. Recarga la página.'; });
+  }).catch(function () {
+    document.getElementById('loading').textContent = SECTIONS.length
+      ? 'No se pudo actualizar la lista. Recarga la página para ver lo último.'
+      : 'No se pudo cargar la lista. Recarga la página.';
+  });
 }
 
 document.getElementById('list').addEventListener('click', function (e) {
@@ -576,15 +256,11 @@ document.querySelectorAll('.filters button').forEach(function (b) {
 if (FOTOS) document.body.classList.add('img');
 document.getElementById('switch').onclick = function () { document.body.classList.toggle('img'); };
 // El interruptor solo aparece al abrir el link con ?prueba al final (o en la vista previa local).
-if (API_URL) {
-  if (/[?&]prueba/.test(location.search)) document.getElementById('switch').style.display = 'flex';
-} else if (typeof google !== 'undefined' && google.script && google.script.url) {
-  google.script.url.getLocation(function (loc) { if (loc.parameter && 'prueba' in loc.parameter) document.getElementById('switch').style.display = 'flex'; });
-} else { document.getElementById('switch').style.display = 'flex'; }
+if (!API_URL || /[?&]prueba/.test(location.search)) document.getElementById('switch').style.display = 'flex';
 
 render();
 load();
-setInterval(function () { if (!pending) call('getReservados', []).then(function (r) { reservados = r || {}; render(); }); }, 30000);
+setInterval(function () { if (!pending) call('getTodo', []).then(aplicar).catch(function () {}); }, 30000);
 </script>
 </body>
 </html>
